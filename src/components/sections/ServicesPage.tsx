@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/motion/Reveal";
@@ -24,11 +25,28 @@ export default function ServicesPage() {
           aria-hidden
         />
         <div className="relative">
-          <SectionHeading
-            eyebrow={t.servicesPage.eyebrow}
-            title={t.servicesPage.title}
-            subtitle={t.servicesPage.subtitle}
-          />
+          {/* Otsikko + kuva rinnakkain (asymmetria) */}
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <SectionHeading
+                eyebrow={t.servicesPage.eyebrow}
+                title={t.servicesPage.title}
+                subtitle={t.servicesPage.subtitle}
+              />
+            </div>
+            <Reveal delay={0.1} className="lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border">
+                {/* real photo — swap if needed */}
+                <Image
+                  src="https://images.unsplash.com/photo-1694827893591-af9b80361599?q=80&w=1200&auto=format"
+                  alt="Kaksi kuparista käyttövesiputkea seinärakenteen sisällä, eristeen välissä"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 460px"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+          </div>
 
           <div className="mt-14 space-y-px overflow-hidden rounded-2xl border border-border bg-border">
             {services.map((service, i) => (
