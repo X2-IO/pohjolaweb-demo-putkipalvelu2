@@ -9,7 +9,8 @@ import Button from "@/components/ui/Button";
 import LangToggle from "@/components/ui/LangToggle";
 
 /*
- * Sticky-navigaatio. Logo on tekstipaikkamerkki (yrityksen nimi).
+ * Sticky-navigaatio. Ohut kuparinen ylähairline (koneistettu tuntu),
+ * mustepohja läpikuultavana. Tekstilogo (yrityksen nimi) + mono "est."
  * Linkkien tekstit ja CTA tulevat sanakirjasta (FI/EN).
  */
 export default function Navbar() {
@@ -17,11 +18,19 @@ export default function Navbar() {
   const { t } = useLang();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur">
+      {/* Kuparinen hairline yläreunassa */}
+      <div className="h-[2px] w-full bg-copper-sheen" aria-hidden />
+
       <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-5 sm:px-6 lg:px-8">
-        {/* DEMO: tekstilogo (yrityksen nimi). Korvaa halutessasi kuvalla. */}
-        <Link href="/" className="text-xl font-bold tracking-tight text-text">
-          {site.companyName}
+        {/* Tekstilogo: nimi slabilla + pieni mono-leima */}
+        <Link href="/" className="group flex items-baseline gap-2">
+          <span className="font-display text-xl font-bold tracking-tight text-text">
+            {site.companyName}
+          </span>
+          <span className="tech-label hidden text-copper-light sm:inline">
+            est. {site.founded}
+          </span>
         </Link>
 
         {/* Työpöytävalikko */}
@@ -49,6 +58,7 @@ export default function Navbar() {
             aria-label={open ? "Sulje valikko" : "Avaa valikko"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
+            className="text-text"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>

@@ -5,20 +5,22 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /*
- * Yhtenäinen painike, jossa hillitty hover-skaalaus (1.03).
- * - variant "primary"  -> korostusväri
- * - variant "secondary"-> ääriviiva
- * Toimii sekä linkkinä (href) että tavallisena painikkeena (onClick/type).
+ * Yhtenäinen painike. Hillitty hover-skaalaus (framer-motion).
+ * - variant "primary"  -> kuparipinta, mustanruskea teksti
+ * - variant "secondary"-> kuparinen ääriviiva tummalla
+ * Toimii sekä linkkinä (href) että painikkeena (onClick/type).
  */
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-semibold transition-colors focus-visible:outline-2 select-none";
+  "inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-semibold tracking-wide transition-colors select-none";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover",
+  // Kuparinen metallinhohto + tumma teksti (korkea kontrasti)
+  primary:
+    "bg-copper-sheen text-ink shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_24px_-12px_rgba(184,115,51,0.7)] hover:brightness-110",
   secondary:
-    "border border-border bg-bg text-text hover:border-accent hover:text-accent-ink",
+    "border border-copper/60 text-copper-light hover:bg-copper-soft hover:border-copper",
 };
 
 const hover = { scale: 1.03 };

@@ -12,9 +12,9 @@ import { useLang } from "@/i18n/LanguageProvider";
  *
  * KYTKENTÄ OIKEAAN VASTAANOTTAJAAN:
  *   Lisää oikea lähetyslogiikka handleSubmit-funktioon (esim. POST
- *   omaan API-reittiin tai lomakepalveluun). Aseta vastaanottajan
- *   sähköposti/endpoint vasta tässä vaiheessa. Tällä hetkellä
- *   vastaanottajaa EI ole määritelty tarkoituksella.
+ *   omaan API-reittiin /app/api/contact/route.ts tai lomakepalveluun).
+ *   Aseta vastaanottajan sähköposti/endpoint vasta tässä vaiheessa.
+ *   Tällä hetkellä vastaanottajaa EI ole määritelty tarkoituksella.
  */
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -23,19 +23,22 @@ export default function ContactForm() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     // DEMO: ei lähetystä. Lisää oikea lähetys + vastaanottaja tähän.
+    // esim: await fetch("/api/contact", { method: "POST", body: ... })
     setSent(true);
   }
 
   const fieldClass =
-    "w-full rounded-lg border border-border bg-bg px-4 py-3 text-text placeholder:text-muted/70 focus:border-accent focus-visible:outline-none";
-  const labelClass = "mb-2 block text-sm font-medium";
+    "w-full rounded-md border border-border bg-surface px-4 py-3 text-text placeholder:text-muted/60 transition-colors focus:border-copper focus-visible:outline-none";
+  const labelClass = "tech-label mb-2 block text-muted";
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center">
-        <CheckCircle2 className="text-accent" size={40} aria-hidden />
-        <h3 className="mt-4 text-xl font-semibold">{t.form.sentTitle}</h3>
-        <p className="mt-2 text-muted">{t.form.sentText}</p>
+      <div className="flex flex-col items-center rounded-lg border border-copper/40 bg-paper p-8 text-center text-ink">
+        <CheckCircle2 className="text-copper" size={40} aria-hidden />
+        <h3 className="mt-4 font-display text-xl font-semibold">
+          {t.form.sentTitle}
+        </h3>
+        <p className="mt-2 text-ink/70">{t.form.sentText}</p>
       </div>
     );
   }
