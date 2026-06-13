@@ -4,35 +4,56 @@
 
 /*
  * ============================================================
- *  VÄRIJÄRJESTELMÄ — PUTKIPALVELU-DEMO (navy + vesisininen)
+ *  VÄRIJÄRJESTELMÄ — "INDUSTRIAL HERITAGE / WORLD OF TOMORROW"
  * ============================================================
- *  Brändipaletti:
- *   - Syvä navy (#0E2A47)  → leipäteksti + täytetyt painikkeet/CTA
- *   - Vesisininen (#1E9BE0) → aksentti: ikonit, reunat, pehmeät taustat
- *   - Puhdas vaalea tausta
+ *  Materiaalit ovat ammatin omat: kupari, messinki, patina,
+ *  sinikopiopaperi, painemittarit, niittilevy. Lämmin, tumma
+ *  pohja (muste/hiili) jossa metallit hehkuvat.
  *
- *  Saavutettavuus: valkoinen teksti istuu navyn päällä (korkea
- *  kontrasti). Aksenttivärinen TEKSTI vaaleilla taustoilla käyttää
- *  tummempaa sävyä (--color-accent-ink), jotta WCAG AA täyttyy.
+ *  Brändipaletti:
+ *   - Muste/hiili (#15110D)   → sivun pohja
+ *   - Kupari (#B87333)        → pääaksentti, CTA-täyttö
+ *   - Messinki (#C9A24B)      → toissijainen korostus, leima
+ *   - Patina (#3E6B68)        → vihertävä toissijainen
+ *   - Paperi (#F3E7D6)        → vaaleat tekstipinnat (kortit)
+ *
+ *  Saavutettavuus: paperinvalkoinen teksti istuu mustepohjalla
+ *  korkealla kontrastilla. Kupari TEKSTINÄ tummalla käyttää
+ *  vaaleampaa sävyä (--color-copper-light), jotta WCAG AA täyttyy.
  */
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f2f7fb; /* vaalea, hivenen sininen korttitausta */
-  --color-text: #0e2a47; /* syvä navy */
-  --color-muted: #4d6075; /* himmeämpi leipäteksti (AA vaaleilla taustoilla) */
-  --color-border: #dbe5ef;
+  /* Pinnat — lämmin mustepohja ja sen sävyt */
+  --color-bg: #15110d; /* lämmin muste/hiili — sivun pohja */
+  --color-surface: #1e1813; /* paneeli / kortti tummalla */
+  --color-elevated: #271f18; /* korostettu paneeli */
+  --color-paper: #f3e7d6; /* lämmin paperinvalkoinen tekstipinta */
+  --color-ink: #1a140e; /* teksti PAPERIN päällä (tumma muste) */
 
-  /* Brändin täyteväri (navy) — painikkeet ja CTA-taustat */
-  --color-primary: #0e2a47;
-  --color-primary-hover: #15355a;
+  /* Teksti tummalla pohjalla */
+  --color-text: #efe3d2; /* leipäteksti — lämmin paperinvalkoinen */
+  --color-muted: #b09a80; /* himmeämpi teksti (AA mustepohjalla) */
+  --color-border: #3b3122; /* lämmin reunaviiva */
 
-  /* Vesisininen aksentti — ikonit, reunat, korostukset, pehmeät taustat */
-  --color-accent: #1e9be0;
-  --color-accent-hover: #1683c4;
-  --color-accent-soft: #e6f4fc; /* aksentin vaalea sävy taustoihin */
-  --color-accent-ink: #0c6aa0; /* tummempi aksentti TEKSTILLE vaaleilla taustoilla (AA) */
+  /* Kupari — pääaksentti, painikkeet, CTA-täyttö */
+  --color-copper: #b87333;
+  --color-copper-hover: #ca8344;
+  --color-copper-light: #d8965b; /* kupari TEKSTINÄ tummalla (AA) */
+  --color-copper-soft: #2a1d12; /* kuparin tumma sävy taustoihin */
 
+  /* Messinki — leima, toissijainen korostus */
+  --color-brass: #c9a24b;
+  --color-brass-light: #dcbb6a;
+
+  /* Patina — vihertävä toissijainen */
+  --color-patina: #3e6b68;
+  --color-patina-light: #5f938f; /* patina TEKSTINÄ tummalla (AA) */
+  --color-patina-soft: #16201f;
+
+  /* Tyyppi: characterful slab näytölle + selkeä sans leipään
+     + tekninen mono sinikopio-merkinnöille (ks. layout.tsx). */
+  --font-display: "Zilla Slab", "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
 }
 
 * {
@@ -43,6 +64,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Lenis hoitaa pehmeän vierityksen; nollaa natiivin smooth-scrollin
+   kun Lenis on aktiivinen, ettei kaksi mekanismia taistele. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -51,8 +85,90 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Saavutettavuus: näkyvä fokusrengas aksenttivärillä */
+/* Näytön otsikot: slab, tiivis kirjainväli */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Saavutettavuus: näkyvä, messinkinen fokusrengas */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+ *  TEKSTUURIT — tappavat litteän "AI-gradientti"-ilmeen
+ * ============================================================ */
+
+/* Hienovarainen rae/kohina koko sivulle (kiinteä overlay).
+   SVG-feTurbulence data-URI:na, matala opasiteetti. */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Sinikopioruudukko taustalle (valitut osiot).
+   Kupari/patina-viivat erittäin matalalla opasiteetilla. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-patina) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-patina) 22%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
+/* Suurempi sinikopioruudukko + ohuet apuviivat (kevyt variantti) */
+.blueprint-grid-lg {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-copper) 14%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-copper) 14%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+/* Rasteripiste-/halftone-sävy (valitut korostukset) */
+.halftone {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-copper) 38%, transparent) 1px,
+    transparent 1.6px
+  );
+  background-size: 9px 9px;
+}
+
+/* Tekninen mono-merkintä (kulmaleimat, mitat, "EST. ____") */
+.tech-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+}
+
+/* Liikkeen kunnioitus: jos käyttäjä on pyytänyt vähemmän liikettä,
+   GSAP hoidetaan matchMediassa, mutta sammutetaan myös CSS-smooth. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
