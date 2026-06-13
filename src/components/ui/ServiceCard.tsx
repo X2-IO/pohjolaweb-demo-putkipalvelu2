@@ -1,11 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
+import ValveWheel from "@/components/ui/ValveWheel";
 
 /*
- * Palvelukortti: ikoni, otsikko ja kuvaus.
- * Hillitty hover-skaalaus (1.03) — ei tehosteita.
+ * Palvelukortti: palveluikoni + venttiilin käsipyörä, joka PYÖRII
+ * hoverissa (ValveWheel). Kupariviiva nousee alareunaan hoverissa.
+ * Paperinvärinen reuna pimenee — mekaaninen, ei pelkkä skaalaus.
  */
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -19,16 +20,23 @@ export default function ServiceCard({
   description,
 }: ServiceCardProps) {
   return (
-    <motion.article
-      whileHover={{ scale: 1.03 }}
-      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-      className="h-full rounded-2xl border border-border bg-surface p-6 sm:p-8"
-    >
-      <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">
-        <Icon size={24} aria-hidden />
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface p-7 transition-colors hover:border-copper/60">
+      <div className="mb-6 flex items-start justify-between">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-copper-soft text-copper-light">
+          <Icon size={24} aria-hidden />
+        </span>
+        {/* Venttiili — kääntyy hoverissa */}
+        <ValveWheel className="h-10 w-10 text-copper/70" />
       </div>
-      <h3 className="text-xl font-semibold">{title}</h3>
+
+      <h3 className="font-display text-xl font-semibold text-text">{title}</h3>
       <p className="mt-3 leading-relaxed text-muted">{description}</p>
-    </motion.article>
+
+      {/* Kupariviiva nousee alareunaan hoverissa */}
+      <span
+        className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-copper-sheen transition-transform duration-500 ease-out group-hover:scale-x-100"
+        aria-hidden
+      />
+    </article>
   );
 }
