@@ -3,11 +3,13 @@
  *  SANAKIRJA (FI/EN) — KAIKKI UI-TEKSTIT YHDESSÄ PAIKASSA
  * ============================================================
  *  Lisää/muokkaa tekstejä molemmille kielille. `fi` on
- *  oletuskieli. Rakenteen on pysyttävä identtisenä fi/en välillä
- *  (TypeScript valvoo tätä `Dict`-tyypin kautta).
+ *  oletuskieli ja määrää rakenteen; `en` tarkistetaan sitä
+ *  vasten (TypeScript valvoo `Dict`-tyypin kautta).
  *
- *  Palvelut (otsikot + kuvaukset) ovat omassa tiedostossaan:
- *  src/data/services.ts (myös kaksikielisenä).
+ *  ÄÄNI: oululainen putkimestari, perustettu 1979 (perustaja
+ *  Reino Mäkelä). Konkreettista, paikallista, ei "tarjoamme
+ *  laadukasta palvelua" -täytettä. Palvelutekstit ovat omassa
+ *  tiedostossaan: src/data/services.ts.
  */
 
 export type Lang = "fi" | "en";
@@ -16,90 +18,120 @@ const fi = {
   nav: {
     links: [
       { label: "Palvelut", href: "/palvelut" },
-      { label: "Meistä", href: "/#meista" },
+      { label: "Tarinamme", href: "/#meista" },
       { label: "Yhteystiedot", href: "/yhteystiedot" },
     ],
     cta: "Pyydä tarjous",
     langLabel: "Vaihda kieli englanniksi",
   },
   hero: {
-    title: "Luotettavat putkityöt Oulun seudulla",
+    kicker: "Oulu · LVI & putkityöt · est. 1979",
+    title: "Pidämme veden siellä, minne se kuuluu.",
     subtitle:
-      "Käyttövesi, lämmitys, viemäröinti ja putkiremontit ammattitaidolla. Sertifioidut asentajat ja KVV-työnjohto — pyydä maksuton tarjous.",
-    ctaPrimary: "Pyydä tarjous",
-    ctaSecondary: "Tutustu palveluihin",
-    imageLabel: "Kuvan paikka",
+      "Kahden sukupolven putkimestarit Oulusta. Käyttövesi, lämmitys, viemärit ja putkiremontit — tehtynä niin, että ne kestävät pohjoisen talven ja seuraavankin.",
+    ctaPrimary: "Pyydä maksuton tarjous",
+    ctaSecondary: "Katso palvelut",
+    est: "Perustettu Tuirassa 1979",
+    scrollHint: "Vieritä — anna paineen nousta",
+    imageAlt:
+      "Kuparisia käyttövesiputkia ja messinkiosia putkimestarin työpöydällä",
   },
   services: {
-    eyebrow: "Palvelut",
-    title: "Mitä tarjoamme",
+    eyebrow: "Mitä teemme",
+    title: "Putkesta hanaan, kellarista vesikatolle",
     subtitle:
-      "Kattava valikoima putki- ja LVI-palveluita, jotka hoidamme ammattitaidolla alusta loppuun.",
+      "Koko talotekniikan kirjo saman porukan käsissä — siksi vastuu ei katoa urakoitsijoiden väliin.",
   },
   servicesPage: {
     eyebrow: "Palvelut",
-    title: "Palvelumme",
+    title: "Mitä saat, kun soitat meille",
     subtitle:
-      "Hoidamme putkityöt ammattitaidolla alusta loppuun. Tutustu palveluihimme tarkemmin alta.",
+      "Pohjaviemäristä ylimmän kerroksen hanaan. Tutustu alta tarkemmin — ja jos et löydä tarvettasi, kysy: harvoin on putkityö, jota emme olisi ennen tehneet.",
     ctaTitle: "Etkö löytänyt etsimääsi?",
     ctaText:
-      "Kerro tarpeesi, niin räätälöimme sopivan ratkaisun. Pyydä maksuton tarjous.",
+      "Kerro lyhyesti, mikä vuotaa, tukkii tai pitäisi uusia. Katsomme yhdessä, mitä kannattaa tehdä — ja annamme maksuttoman tarjouksen.",
     ctaButton: "Pyydä tarjous",
+  },
+  heritage: {
+    eyebrow: "Tarinamme",
+    title: "Yksi pakettiauto, yksi kierteityskone, 1979.",
+    lead: "Reino Mäkelä perusti Oulun Putkimestarit Tuiran korttelissa, kun kaupungin betonilähiöt olivat vasta tuoreita ja niiden putket vielä uusia.",
+    paragraphs: [
+      "Olemme nähneet Kaukovainion ja Höyhtyän elementtitalot kahdesti: ensin kun niihin vedettiin putket, nyt kun ne uusitaan. Oululainen rakennuskanta on meille tuttua kuin omat taskut — tiedämme, mitä seinän takaa löytyy ennen kuin avaamme sen.",
+      "Päivystämme silloinkin, kun Oulujoki on jäässä ja pakkasta kolmekymmentä astetta — koska juuri silloin puhelin soi useimmin. Vuoto ei katso kelloa, emmekä mekään.",
+    ],
+    quote:
+      "Putki on helppo vetää. Vaikein osa on jättää se niin, ettei siihen tarvitse koskea kahteenkymmeneen vuoteen.",
+    quoteAuthor: "Reino Mäkelä, perustaja",
+    sinceLabel: "Vuodesta",
+    stats: [
+      { value: "45+", label: "vuotta Oulun putkissa" },
+      { value: "1 200+", label: "tehtyä kohdetta" },
+      { value: "24/7", label: "päivystys, myös pakkasella" },
+    ],
   },
   whyUs: {
     eyebrow: "Miksi me",
-    title: "Miksi valita meidät",
-    subtitle: "Luotettava kumppani, joka pitää lupauksensa.",
+    title: "Mestarin merkki ei ole tarra ikkunassa.",
+    subtitle: "Se on se, mitä jää seinän sisään näkymättömiin.",
     items: [
       {
         title: "Sertifioidut asentajat",
         description:
-          "Asentajillamme on alan pätevyydet ja KVV-sertifioinnit. Työ tehdään määräysten mukaan ja viimeistellään huolella.",
+          "Asentajilla on alan pätevyydet ja KVV-sertifioinnit. Liitos tehdään määräysten mukaan ja viimeistellään kuin se jäisi näkyviin — vaikka se ei jää.",
       },
       {
-        title: "KVV-työnjohto",
+        title: "KVV-työnjohto talon puolesta",
         description:
-          "Vastaava KVV-työnjohtaja huolehtii luvista, tarkastuksista ja dokumentoinnista. Sinun ei tarvitse murehtia byrokratiasta.",
+          "Vastaava työnjohtaja hoitaa luvat, tarkastukset ja dokumentoinnin. Sinä saat valmiin kohteen ja kansion papereita — et byrokratiaa syliisi.",
       },
       {
-        title: "Takuu töille",
+        title: "Takuu, jonka takana seisotaan",
         description:
-          "Annamme tehdyille töille takuun ja seisomme jälkemme takana. Laatu ja tiiviys tarkastetaan ennen luovutusta.",
+          "Tiiviys ja paine tarkastetaan ennen luovutusta, ja työllä on takuu. Jos jokin reistailee, tulemme paikalle — emme selittele.",
       },
     ],
   },
   process: {
-    eyebrow: "Näin etenemme",
-    title: "Selkeä prosessi alusta loppuun",
-    subtitle: "Tiedät joka vaiheessa, mitä tapahtuu ja milloin.",
+    eyebrow: "Näin se etenee",
+    title: "Selkeä reitti — ilman yllätyslaskuja.",
+    subtitle:
+      "Tiedät joka vaiheessa, mitä tehdään, milloin ja mitä se maksaa.",
     steps: [
       {
         title: "Yhteydenotto",
         description:
-          "Ota yhteyttä lomakkeella tai puhelimitse. Kartoitamme tarpeesi ja sovimme käynnistä.",
+          "Soita tai jätä viesti. Kysymme muutaman tarkentavan kysymyksen ja sovimme käynnistä — usein jo samalle viikolle.",
       },
       {
         title: "Kartoitus ja tarjous",
         description:
-          "Käymme kohteessa, arvioimme työn laajuuden ja annamme selkeän, maksuttoman tarjouksen.",
+          "Tulemme paikalle, katsomme tilanteen omin silmin ja annamme selkeän, maksuttoman tarjouksen. Ei pyöreitä lukuja.",
       },
       {
         title: "Työn toteutus",
         description:
-          "Teemme työn sovitussa aikataulussa siististi ja KVV-työnjohdon valvonnassa.",
+          "Teemme työn sovitussa aikataulussa, suojaamme pinnat ja siivoamme jäljet. KVV-työnjohto valvoo, että kaikki menee oikein.",
       },
       {
-        title: "Takuu ja luovutus",
+        title: "Tarkastus ja takuu",
         description:
-          "Tarkastamme ja dokumentoimme työn, luovutamme kohteen ja annamme takuun.",
+          "Painekoe, dokumentointi ja luovutus. Saat paperit, takuun ja numeron, johon soittaa — myös vuoden päästä.",
       },
     ],
   },
   trust: {
-    eyebrow: "Luotettavuus",
-    title: "Vastuullinen kumppani",
-    subtitle: "Luvat, vakuutukset ja sertifikaatit ovat kunnossa.",
-    demoNote: "Demo-tiedot — korvaa asiakkaan oikeilla tiedoilla.",
+    eyebrow: "Luvat & vakuutukset",
+    title: "Mitatusti luotettava.",
+    subtitle:
+      "Luvat, vakuutukset ja pätevyydet ovat kunnossa ja tarkastettavissa — eivät pelkkä lupaus sivun alalaidassa.",
+    demoNote: "Demo-tiedot — korvaa asiakkaan oikeilla, todennetuilla tiedoilla.",
+    gauge: {
+      label: "Asiakkaiden suositteluaste",
+      value: 96,
+      unit: "%",
+      caption: "Demo-luku — korvaa oikealla mittarilla",
+    },
     items: [
       { label: "Y-tunnus", value: "1234567-8" },
       { label: "Vastuuvakuutus", value: "Voimassa" },
@@ -108,39 +140,39 @@ const fi = {
     ],
   },
   testimonials: {
-    eyebrow: "Asiakaskokemukset",
-    title: "Mitä asiakkaamme sanovat",
+    eyebrow: "Asiakkaat",
+    title: "Oululaiset eivät kehu turhasta.",
     subtitle: "Palautetta tyytyväisiltä asiakkailta Oulun seudulta.",
     items: [
       {
-        name: "Matti Niskanen, Oulu",
-        text: "Vesivahinko keittiössä hoitui samana päivänä. Vuoto paikannettiin nopeasti ja korjaus tehtiin siististi. Ammattimaista palvelua alusta loppuun.",
+        name: "Matti Niskanen, Tuira",
+        text: "Vesivahinko keittiössä hoitui samana päivänä. Vuoto paikannettiin nopeasti ja korjaus tehtiin siististi. Ammattimaista alusta loppuun.",
       },
       {
         name: "Päivi Heikkilä, Kempele",
-        text: "Taloyhtiömme putkiremontti eteni aikataulussa ja asukkaita tiedotettiin hyvin. Työnjohto hoiti kaiken paperityön puolestamme.",
+        text: "Taloyhtiömme linjasaneeraus eteni aikataulussa ja asukkaita tiedotettiin joka viikko. Työnjohto hoiti kaiken paperityön puolestamme.",
       },
       {
-        name: "Jari Tervo, Oulu",
-        text: "Vaihdoimme lämmityksen ilma-vesilämpöpumppuun. Asennus oli siisti ja lämpö jakautuu nyt tasaisesti. Suosittelen lämpimästi.",
+        name: "Jari Tervo, Kaukovainio",
+        text: "Vaihdoimme öljylämmityksen ilma-vesilämpöpumppuun. Asennus oli siisti ja lämpö jakautuu nyt tasaisesti joka huoneeseen. Suosittelen lämpimästi.",
       },
     ],
   },
   contactCta: {
-    title: "Ota yhteyttä tänään",
+    title: "Vuotaako, tukkiiko vai remontoidaanko?",
     subtitle:
-      "Pyydä maksuton tarjous tai kysy lisää palveluistamme — vastaamme nopeasti.",
-    button: "Siirry yhteydenottolomakkeeseen",
+      "Soita suoraan tai jätä viesti — vastaamme yleensä samana päivänä, päivystykseen heti.",
+    button: "Pyydä tarjous",
   },
   contact: {
     eyebrow: "Yhteystiedot",
-    title: "Ota yhteyttä",
+    title: "Otetaan yhteyttä.",
     subtitle:
-      "Jätä yhteydenottopyyntö lomakkeella tai soita suoraan — autamme mielellämme.",
+      "Jätä viesti lomakkeella tai soita suoraan — kerro lyhyesti, mistä on kyse, niin autamme mielellämme.",
     phoneLabel: "Puhelin",
     emailLabel: "Sähköposti",
     areaLabel: "Toiminta-alue",
-    areaValue: "Oulu ja lähialueet",
+    areaValue: "Oulu ja lähikunnat",
   },
   form: {
     name: "Nimi",
@@ -150,12 +182,13 @@ const fi = {
     email: "Sähköposti",
     emailPlaceholder: "nimi@esimerkki.fi",
     message: "Viesti",
-    messagePlaceholder: "Kerro lyhyesti tarpeestasi…",
-    submit: "Lähetä",
-    sentTitle: "Kiitos yhteydenotosta!",
+    messagePlaceholder: "Kerro lyhyesti: mikä vuotaa, tukkii tai pitäisi uusia…",
+    submit: "Lähetä viesti",
+    sentTitle: "Kiitos — viesti perillä!",
     sentText: "Viestisi on vastaanotettu (demo). Olemme sinuun yhteydessä pian.",
   },
   footer: {
+    tagline: "Putkimestareita Oulusta vuodesta 1979.",
     pages: "Sivut",
     contact: "Yhteystiedot",
     businessId: "Y-tunnus",
@@ -168,90 +201,119 @@ const en = {
   nav: {
     links: [
       { label: "Services", href: "/palvelut" },
-      { label: "About", href: "/#meista" },
+      { label: "Our story", href: "/#meista" },
       { label: "Contact", href: "/yhteystiedot" },
     ],
     cta: "Request a quote",
     langLabel: "Switch language to Finnish",
   },
   hero: {
-    title: "Reliable plumbing in the Oulu region",
+    kicker: "Oulu · plumbing & HVAC · est. 1979",
+    title: "We keep the water where it belongs.",
     subtitle:
-      "Domestic water, heating, drainage and pipe renovations done right. Certified installers and KVV site supervision — request a free quote.",
-    ctaPrimary: "Request a quote",
-    ctaSecondary: "View services",
-    imageLabel: "Image placeholder",
+      "Two generations of plumbing masters from Oulu. Domestic water, heating, drainage and pipe renovations — built to outlast a northern winter, and the one after it.",
+    ctaPrimary: "Request a free quote",
+    ctaSecondary: "See our services",
+    est: "Founded in Tuira, 1979",
+    scrollHint: "Scroll — let the pressure rise",
+    imageAlt:
+      "Copper domestic water pipes and brass fittings on a plumber's workbench",
   },
   services: {
-    eyebrow: "Services",
-    title: "What we offer",
+    eyebrow: "What we do",
+    title: "From the riser to the tap, cellar to roof",
     subtitle:
-      "A full range of plumbing and HVAC services, delivered professionally from start to finish.",
+      "The whole of a building's water and heating in one crew's hands — so responsibility never falls through the gap between contractors.",
   },
   servicesPage: {
     eyebrow: "Services",
-    title: "Our services",
+    title: "What you get when you call us",
     subtitle:
-      "We handle plumbing work professionally from start to finish. Explore our services in detail below.",
+      "From the base drain to the top-floor tap. Read more below — and if you don't see your problem, ask: there's rarely a plumbing job we haven't done before.",
     ctaTitle: "Didn't find what you were looking for?",
     ctaText:
-      "Tell us what you need and we'll tailor the right solution. Request a free quote.",
+      "Tell us briefly what's leaking, clogged or due for renewal. We'll work out what's worth doing — and give you a free quote.",
     ctaButton: "Request a quote",
+  },
+  heritage: {
+    eyebrow: "Our story",
+    title: "One van, one pipe threader, 1979.",
+    lead: "Reino Mäkelä founded Oulun Putkimestarit in a block in Tuira, back when the city's concrete suburbs were still fresh and their pipes still new.",
+    paragraphs: [
+      "We've seen the concrete blocks of Kaukovainio and Höyhtyä twice over: first when the pipes went in, now as they're renewed. We know Oulu's building stock like our own pockets — we know what's behind the wall before we open it.",
+      "We're on call even when the Oulujoki river is frozen and it's thirty below — because that's exactly when the phone rings most. A leak doesn't watch the clock, and neither do we.",
+    ],
+    quote:
+      "Running a pipe is the easy part. The hard part is leaving it so no one has to touch it for twenty years.",
+    quoteAuthor: "Reino Mäkelä, founder",
+    sinceLabel: "Since",
+    stats: [
+      { value: "45+", label: "years in Oulu's pipes" },
+      { value: "1,200+", label: "projects completed" },
+      { value: "24/7", label: "call-out, even in the frost" },
+    ],
   },
   whyUs: {
     eyebrow: "Why us",
-    title: "Why choose us",
-    subtitle: "A reliable partner that keeps its promises.",
+    title: "A master's mark isn't a sticker in the window.",
+    subtitle: "It's what's left inside the wall, out of sight.",
     items: [
       {
         title: "Certified installers",
         description:
-          "Our installers hold industry qualifications and KVV certifications. Work is done to regulation and finished with care.",
+          "Our installers hold industry qualifications and KVV certifications. Every joint is made to regulation and finished as if it'll stay visible — even though it won't.",
       },
       {
-        title: "KVV site supervision",
+        title: "KVV supervision, handled for you",
         description:
-          "A responsible KVV site supervisor handles permits, inspections and documentation. You won't have to worry about the paperwork.",
+          "A responsible site supervisor takes care of permits, inspections and documentation. You get a finished job and a folder of papers — not the bureaucracy in your lap.",
       },
       {
-        title: "Guaranteed workmanship",
+        title: "A guarantee we stand behind",
         description:
-          "We guarantee our work and stand behind every job. Quality and tightness are checked before handover.",
+          "Tightness and pressure are checked before handover, and the work is guaranteed. If something plays up, we come back — we don't make excuses.",
       },
     ],
   },
   process: {
-    eyebrow: "How we work",
-    title: "A clear process from start to finish",
-    subtitle: "You'll know what happens and when, at every stage.",
+    eyebrow: "How it works",
+    title: "A clear route — with no surprise invoices.",
+    subtitle: "You'll know what's being done, when, and what it costs, at every stage.",
     steps: [
       {
         title: "Get in touch",
         description:
-          "Contact us by form or phone. We map your needs and arrange a visit.",
+          "Call or leave a message. We ask a few clarifying questions and arrange a visit — often within the same week.",
       },
       {
         title: "Survey & quote",
         description:
-          "We visit the site, assess the scope and give you a clear, free quote.",
+          "We come over, look at it with our own eyes and give you a clear, free quote. No round numbers.",
       },
       {
         title: "The work",
         description:
-          "We carry out the work on schedule, tidily and under KVV supervision.",
+          "We do the job on schedule, protect surfaces and clean up after ourselves. KVV supervision makes sure it's all done right.",
       },
       {
-        title: "Handover & guarantee",
+        title: "Inspection & guarantee",
         description:
-          "We inspect and document the work, hand over the site and provide a guarantee.",
+          "Pressure test, documentation and handover. You get the papers, the guarantee and a number to call — a year from now, too.",
       },
     ],
   },
   trust: {
-    eyebrow: "Trust & compliance",
-    title: "A responsible partner",
-    subtitle: "Permits, insurance and certifications — all in order.",
-    demoNote: "Demo data — replace with the client's real details.",
+    eyebrow: "Permits & insurance",
+    title: "Reliable, by the gauge.",
+    subtitle:
+      "Permits, insurance and qualifications are in order and verifiable — not just a promise at the bottom of the page.",
+    demoNote: "Demo data — replace with the client's real, verified details.",
+    gauge: {
+      label: "Customers who'd recommend us",
+      value: 96,
+      unit: "%",
+      caption: "Demo figure — replace with a real metric",
+    },
     items: [
       { label: "Business ID", value: "1234567-8" },
       { label: "Liability insurance", value: "In force" },
@@ -260,39 +322,39 @@ const en = {
     ],
   },
   testimonials: {
-    eyebrow: "Customer stories",
-    title: "What our customers say",
+    eyebrow: "Customers",
+    title: "People up here don't praise for nothing.",
     subtitle: "Feedback from satisfied customers across the Oulu region.",
     items: [
       {
-        name: "Matti Niskanen, Oulu",
-        text: "A kitchen water leak was sorted the same day. The leak was found fast and the repair was tidy. Professional service from start to finish.",
+        name: "Matti Niskanen, Tuira",
+        text: "A kitchen water leak was sorted the same day. The leak was found fast and the repair was tidy. Professional from start to finish.",
       },
       {
         name: "Päivi Heikkilä, Kempele",
-        text: "Our housing company's pipe renovation stayed on schedule and residents were kept well informed. The site supervisor handled all the paperwork for us.",
+        text: "Our housing company's stack renovation stayed on schedule and residents were updated every week. The supervisor handled all the paperwork for us.",
       },
       {
-        name: "Jari Tervo, Oulu",
-        text: "We switched our heating to an air-to-water heat pump. The installation was clean and the heat is now evenly distributed. Warmly recommended.",
+        name: "Jari Tervo, Kaukovainio",
+        text: "We switched from oil heating to an air-to-water heat pump. The installation was clean and the heat is now even in every room. Warmly recommended.",
       },
     ],
   },
   contactCta: {
-    title: "Get in touch today",
+    title: "Leaking, clogged, or due a renovation?",
     subtitle:
-      "Request a free quote or ask more about our services — we'll get back to you quickly.",
-    button: "Go to the contact form",
+      "Call us directly or leave a message — we usually reply the same day, and call-outs right away.",
+    button: "Request a quote",
   },
   contact: {
     eyebrow: "Contact",
-    title: "Get in touch",
+    title: "Let's talk.",
     subtitle:
-      "Leave a request using the form or call us directly — we're happy to help.",
+      "Leave a message using the form or call directly — tell us briefly what's going on and we'll be glad to help.",
     phoneLabel: "Phone",
     emailLabel: "Email",
     areaLabel: "Service area",
-    areaValue: "Oulu and surrounding areas",
+    areaValue: "Oulu and nearby municipalities",
   },
   form: {
     name: "Name",
@@ -302,13 +364,14 @@ const en = {
     email: "Email",
     emailPlaceholder: "name@example.com",
     message: "Message",
-    messagePlaceholder: "Briefly describe what you need…",
-    submit: "Send",
-    sentTitle: "Thanks for getting in touch!",
+    messagePlaceholder: "Tell us briefly: what's leaking, clogged or due for renewal…",
+    submit: "Send message",
+    sentTitle: "Thanks — message received!",
     sentText:
       "Your message has been received (demo). We'll be in touch with you soon.",
   },
   footer: {
+    tagline: "Plumbing masters from Oulu since 1979.",
     pages: "Pages",
     contact: "Contact",
     businessId: "Business ID",

@@ -38,44 +38,44 @@ export const services: Service[] = [
       en: "Domestic water installations",
     },
     short: {
-      fi: "Uudet käyttövesiputket ja vesijohtojen saneeraukset luotettavasti. Asennamme kestävät ratkaisut keittiöön, kylpyhuoneeseen ja koko kiinteistöön.",
-      en: "New domestic water pipes and water-line renovations you can rely on. Durable solutions for kitchens, bathrooms and entire properties.",
+      fi: "Uudet käyttövesiputket ja vanhan, kuparinvihreäksi käyneen verkoston saneeraus. Tasainen paine joka hanaan — myös ylimmässä kerroksessa.",
+      en: "New domestic water lines and renewal of old, green-tinged copper networks. Steady pressure at every tap — even on the top floor.",
     },
     long: {
-      fi: "Toteutamme käyttövesiasennukset uudiskohteisiin ja saneerauksiin nykymääräysten mukaisesti. Vaihdamme vanhat, vuotoriskissä olevat putket kestäviin materiaaleihin ja varmistamme tasaisen vedenpaineen joka pisteeseen. Työ tehdään KVV-työnjohdon valvonnassa ja dokumentoidaan asianmukaisesti.",
-      en: "We carry out domestic water installations for new builds and renovations in line with current regulations. We replace old, leak-prone pipes with durable materials and ensure steady water pressure at every outlet. All work is supervised by KVV site management and properly documented.",
+      fi: "Vedämme käyttövesiputket uudiskohteisiin ja uusimme vuotoiässä olevat verkostot oululaisissa kerros- ja rivitaloissa. Vaihdamme haperot kupariputket nykymateriaaleihin, mittaamme paineen jokaisesta pisteestä ja tasapainotamme verkoston niin, ettei alakerran suihku enää kylmene, kun yläkerrassa avataan hana. Työ tehdään KVV-työnjohdon valvonnassa ja dokumentoidaan kuva kuvalta.",
+      en: "We run domestic water lines for new builds and renew leak-age networks in Oulu's apartment and terraced houses. We swap brittle copper for modern materials, measure pressure at every outlet and balance the network so the downstairs shower no longer turns cold when a tap opens upstairs. Work is supervised by KVV site management and documented photo by photo.",
     },
   },
   {
     slug: "lammitysjarjestelmat",
     icon: Flame,
     title: {
-      fi: "Lämmitysjärjestelmät ja -asennukset",
-      en: "Heating systems & installations",
+      fi: "Lämmitys ja lämmönlähteen vaihto",
+      en: "Heating & heat-source upgrades",
     },
     short: {
-      fi: "Patteri- ja lattialämmitykset, vesikiertoiset järjestelmät ja lämmönlähteen vaihdot. Energiatehokas lämpö koko kiinteistöön.",
-      en: "Radiator and underfloor heating, hydronic systems and heat-source upgrades. Energy-efficient warmth throughout the property.",
+      fi: "Patterit, lattialämmitys ja lämmönjakokeskukset. Öljykattilasta maalämpöön tai ilma-vesilämpöpumppuun — ja verkosto tasapainoon.",
+      en: "Radiators, underfloor heating and distribution centres. From an oil boiler to ground-source or air-to-water — with the network balanced.",
     },
     long: {
-      fi: "Suunnittelemme ja asennamme vesikiertoiset lämmitysjärjestelmät: patteriverkostot, lattialämmityksen ja lämmönjakokeskukset. Teemme myös lämmönlähteen vaihdot esimerkiksi maalämpöön tai ilma-vesilämpöpumppuun. Tasapainotamme verkoston, jotta lämpö jakautuu tasaisesti ja energiankulutus pysyy kurissa.",
-      en: "We design and install hydronic heating systems: radiator networks, underfloor heating and heat distribution centres. We also handle heat-source conversions, for example to ground-source or air-to-water heat pumps. We balance the network so heat is distributed evenly and energy use stays under control.",
+      fi: "Suunnittelemme ja asennamme vesikiertoiset lämmitysjärjestelmät: patteriverkostot, lattialämmityksen ja lämmönjakokeskukset. Vaihdamme vanhat öljy- ja sähkökattilat maalämpöön tai ilma-vesilämpöpumppuun ja perussäädämme verkoston, jotta jokainen huone lämpenee tasaisesti eikä energiaa kulu hukkaan. Pohjoisessa lämmitys on iso osa laskua — me leikkaamme sitä, emme pelkkää lupausta.",
+      en: "We design and install hydronic heating: radiator networks, underfloor heating and distribution centres. We convert old oil and electric boilers to ground-source or air-to-water heat pumps and re-balance the network so every room warms evenly and no energy goes to waste. Up north, heating is a big part of the bill — we cut that, not just make promises.",
     },
   },
   {
     slug: "viemarointi",
     icon: Waves,
     title: {
-      fi: "Viemäröinti ja viemäriasennukset",
-      en: "Drainage & sewer installations",
+      fi: "Viemäröinti ja tukosten avaus",
+      en: "Drainage & blockage clearing",
     },
     short: {
-      fi: "Viemäreiden uudisasennukset, korjaukset ja tukosten avaukset. Toimiva viemäröinti ilman hajuja ja yllätyksiä.",
-      en: "New drains, repairs and blockage clearing. Drainage that works — without odours or surprises.",
+      fi: "Uudet viemärit oikeilla kaadoilla, vanhojen korjaus ja tukosten avaus. Kuvaamme linjan ennen kuin kaivamme — emme arvaa.",
+      en: "New drains laid to correct falls, repairs to old lines, and blockage clearing. We camera the line before we dig — we don't guess.",
     },
     long: {
-      fi: "Asennamme kiinteistöjen viemärit pohjaviemäreistä kytkentäviemäreihin ja huolehdimme oikeista kaadoista ja tuuletuksesta. Korjaamme vaurioituneet viemärit ja teemme tarvittaessa kuvauksen ongelman paikantamiseksi. Lopputuloksena luotettava ja pitkäikäinen viemäröinti.",
-      en: "We install property drainage from base drains to branch lines, ensuring correct falls and ventilation. We repair damaged sewers and, when needed, run a camera inspection to pinpoint the problem. The result is reliable, long-lasting drainage.",
+      fi: "Asennamme kiinteistön viemärit pohjaviemäreistä kytkentäviemäreihin oikeilla kaadoilla ja tuuletuksella. Avaamme tukokset ja paikannamme toistuvan ongelman viemärikuvauksella, jotta lattiaa ei tarvitse availla arvauksen perusteella. Korjaamme vaurioituneet linjat kestävästi — tavoite on, ettei samaan kohtaan tarvitse palata.",
+      en: "We install property drainage from base drains to branch lines with correct falls and ventilation. We clear blockages and pinpoint recurring problems with a camera survey, so no floor gets opened on a hunch. We repair damaged lines to last — the goal is never to come back to the same spot.",
     },
   },
   {
@@ -86,12 +86,12 @@ export const services: Service[] = [
       en: "Pipe renovations",
     },
     short: {
-      fi: "Hallitut putkiremontit taloyhtiöihin ja omakotitaloihin. Selkeä aikataulu, siisti jälki ja täysi dokumentointi.",
-      en: "Well-managed pipe renovations for housing companies and detached homes. Clear schedule, tidy finish and full documentation.",
+      fi: "Taloyhtiön linjasaneeraus tai omakotitalon uudet putket. Selkeä aikataulu, asukkaat ajan tasalla, jälki siistinä.",
+      en: "A housing company's vertical-stack renovation or new pipes for a house. Clear schedule, residents informed, the finish left tidy.",
     },
     long: {
-      fi: "Hoidamme putkiremontit suunnittelusta loppukatselmukseen. Uusimme käyttövesi- ja viemäriputket, pidämme asukkaat ajan tasalla ja minimoimme asumishaitan. Työnjohto vastaa luvista, tarkastuksista ja dokumentaatiosta, joten remontti etenee hallitusti alusta loppuun.",
-      en: "We deliver pipe renovations from planning to final inspection. We renew domestic water and drainage pipes, keep residents informed and minimise disruption. Our site management handles permits, inspections and documentation, so the project runs smoothly from start to finish.",
+      fi: "Tunnemme 60–70-luvun oululaisen elementtitalon putkineen ulkoa: olemme nähneet samat linjat sekä uusina että ikäisinään. Hoidamme putkiremontin suunnittelusta loppukatselmukseen, uusimme käyttövesi- ja viemäriputket ja pidämme asukkaat kartalla joka viikko. Työnjohto vastaa luvista, tarkastuksista ja dokumentaatiosta — sinun ei tarvitse opetella urakkasanastoa.",
+      en: "We know the 1960s–70s Oulu concrete block and its pipework by heart: we've seen the same stacks both new and worn out. We run the renovation from planning to final inspection, renew water and drainage pipes and keep residents in the loop every week. Site management handles permits, inspections and documentation — you don't have to learn the jargon.",
     },
   },
   {
@@ -99,15 +99,15 @@ export const services: Service[] = [
     icon: Siren,
     title: {
       fi: "Vuotokorjaukset ja päivystys",
-      en: "Leak repairs & emergency service",
+      en: "Leak repairs & emergency call-out",
     },
     short: {
-      fi: "Nopea apu vesivahinkoihin ja vuotoihin. Paikannamme ja korjaamme vuodon ennen kuin vahinko kasvaa.",
-      en: "Fast help for water damage and leaks. We locate and fix the leak before the damage spreads.",
+      fi: "Vesivahinko ei katso kelloa, emmekä mekään. Paikannamme vuodon, katkaisemme veden ja pysäytämme vahingon — myös pakkasyönä.",
+      en: "Water damage doesn't watch the clock, and neither do we. We find the leak, shut the water and stop the damage — even on a freezing night.",
     },
     long: {
-      fi: "Vesivahinko ei odota — siksi tarjoamme nopean vuotokorjauksen ja päivystyksen Oulun seudulla. Paikannamme vuodon, katkaisemme veden ja teemme korjauksen kestävästi. Autamme myös vahingon kartoituksessa ja jatkotoimien suunnittelussa yhdessä vakuutusyhtiön kanssa.",
-      en: "Water damage won't wait — that's why we offer fast leak repairs and emergency service across the Oulu region. We locate the leak, shut off the water and make a lasting repair. We also help assess the damage and plan next steps together with your insurer.",
+      fi: "Päivystämme Oulun seudulla ympäri vuorokauden, ja eniten puhelin soi silloin kun pakkasta on kolmekymmentä astetta. Paikannamme vuodon, suljemme veden ja teemme korjauksen niin, että se kestää. Autamme myös vahinkokartoituksessa ja paperitöissä vakuutusyhtiön kanssa — sinun ei tarvitse selvitellä niitä märkien lattioiden keskellä.",
+      en: "We're on call across the Oulu region around the clock, and the phone rings most when it's thirty below. We locate the leak, shut off the water and make a repair that holds. We also help with damage assessment and the insurance paperwork — so you're not sorting that out standing on wet floors.",
     },
   },
   {
@@ -118,12 +118,12 @@ export const services: Service[] = [
       en: "Fixture installations",
     },
     short: {
-      fi: "Altaat, hanat, wc-istuimet ja suihkut asennettuna ammattitaidolla. Vesikalusteet käyttöön ilman vuotomurheita.",
-      en: "Sinks, taps, toilets and showers installed professionally. Fixtures ready to use, with no leak worries.",
+      fi: "Altaat, hanat, wc-istuimet ja suihkut paikalleen tiiviisti. Pienikin liitos tehdään kerralla oikein — ei tippuvaa hanaa puolen vuoden päästä.",
+      en: "Basins, taps, toilets and showers fitted watertight. Even the small joint is done right the first time — no dripping tap six months on.",
     },
     long: {
-      fi: "Asennamme ja vaihdamme vesikalusteet: pesualtaat, keittiö- ja kylpyhuonehanat, wc-istuimet sekä suihku- ja ammekalusteet. Varmistamme tiiviit liitokset ja oikeat virtaamat. Pienetkin asennukset tehdään huolella, jotta lopputulos kestää käyttöä vuosia.",
-      en: "We install and replace water fixtures: washbasins, kitchen and bathroom taps, toilets, and shower and bath fittings. We ensure tight connections and correct flow rates. Even small installations are done with care, so the result withstands years of use.",
+      fi: "Asennamme ja vaihdamme vesikalusteet: pesualtaat, keittiö- ja kylpyhuonehanat, wc-istuimet sekä suihku- ja ammekalusteet. Varmistamme tiiviit liitokset, oikeat virtaamat ja siistin silikonisauman. Teemme myös pienet keikat — sillä juuri se vuotava liitos kasvaa hoitamattomana isoksi vahingoksi.",
+      en: "We install and replace water fixtures: washbasins, kitchen and bathroom taps, toilets, and shower and bath fittings. We ensure tight joints, correct flow rates and a clean silicone seal. We take on the small jobs too — because it's exactly that weeping joint that grows into big damage if left alone.",
     },
   },
 ];
