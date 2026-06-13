@@ -158,6 +158,10 @@ const fi = {
       },
     ],
   },
+  band: {
+    kicker: "Tuiran verstaalta · 1979 →",
+    title: "Sama porukka, samat kädet — keikalla kuin keikalla.",
+  },
   contactCta: {
     title: "Vuotaako, tukkiiko vai remontoidaanko?",
     subtitle:
@@ -339,6 +343,10 @@ const en = {
         text: "We switched from oil heating to an air-to-water heat pump. The installation was clean and the heat is now even in every room. Warmly recommended.",
       },
     ],
+  },
+  band: {
+    kicker: "From the Tuira workshop · 1979 →",
+    title: "Same crew, same hands — on every single job.",
   },
   contactCta: {
     title: "Leaking, clogged, or due a renovation?",
